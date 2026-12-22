@@ -234,6 +234,12 @@ Brotli, zlib and Zstandard); their licence texts are in
 Widgets/org.aros.currency/licenses. The certificate store in certs is
 Mozilla's (MPL 2.0).
 
+The icon of the Jumpstart drawer is the drawer of Gorilla, the default icon
+set of AROS (images/IconSets/Gorilla in
+https://github.com/aros-development-team/AROS), with a small mark added.
+That picture alone is under the GNU General Public License 2.0, in
+Gorilla-drawer-GPL-2.0.txt; both layers are in the source repository.
+
 
 Requirements
 

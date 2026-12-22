@@ -1,8 +1,8 @@
 #!/bin/bash
 # Packs a test build for one target from an existing scripts/build.sh output:
 #   LAUNCHER_TARGET=<target> scripts/package.sh
-# Writes dist/Jumpstart-<version>-<archive name>.zip (LAUNCHER_LABEL, when
-# set, goes between the version and the archive name) and adds its
+# Writes dist/Jumpstart-<version>-r<revision>-<archive name>.zip
+# (LAUNCHER_LABEL, when set, goes before the archive name) and adds its
 # checksum to dist/SHA256SUMS. An archive that exists is never replaced.
 set -euo pipefail
 . "$(dirname "$0")/env.sh"
@@ -18,7 +18,9 @@ case "$ln_target" in
 esac
 bin=$ln_build/Launcher
 [ -x "$bin" ] || { echo "Run scripts/build.sh first" >&2; exit 1; }
-name=Jumpstart-$version${label:+-$label}-$arch
+# A change to the package alone (icons, ReadMe) raises packaging/REVISION.
+revision=$(cat "$R/packaging/REVISION")
+name=Jumpstart-$version-r$revision${label:+-$label}-$arch
 out=$R/dist/$name.zip
 [ ! -e "$out" ] || { echo "$out exists; delivered archives are not replaced (raise the version)" >&2; exit 1; }
 work=$ln_build/package
@@ -34,6 +36,7 @@ mkdir -p "$work/Jumpstart/Themes"
 cp "$R"/themes/*.theme "$R/themes/THEME-LICENSES.txt" "$work/Jumpstart/Themes/"
 cp "$R/packaging/Jumpstart.info" "$work/Jumpstart/Jumpstart.info"
 cp "$R/packaging/drawer.info" "$work/Jumpstart.info"
+cp "$R/assets/icon/gorilla/GPL-2.0.txt" "$work/Jumpstart/Gorilla-drawer-GPL-2.0.txt"
 sed -e "s/@VERSION@/$version/" -e "s/@TARGET@/$arch/" -e "s|@REQUIRES@|$requires|" "$R/packaging/ReadMe.txt" > "$work/Jumpstart/ReadMe.txt"
 # /home/runner: the same for the SDKs of nightly builds made on GitHub
 # runners (seen in libcurl and libcrypto of nightly 2026-11-24).

@@ -5,8 +5,8 @@ Map runtime paths to the chosen stack rather than keeping duplicate copies.
 
 | Collection | Editable source | Origin / notices | Export procedure | Runtime destination | Storage policy |
 |---|---|---|---|---|---|
+| Program and drawer icons | `icon/` | Own artwork; the drawer is GPL ([icon/README.md](icon/README.md)) | `scripts/mkicon.py` | `packaging/*.info` | Git |
 
-No assets are supplied by this template. Fill in this project-specific index when
-adding material. Keep this published index sufficient to explain the asset pipeline.
+Keep this published index sufficient to explain the asset pipeline.
 Private planning and the internal directory map belong in private `<workspace>/docs/` outside repository Git; publish
 only reviewed asset information here.
