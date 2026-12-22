@@ -1,3 +1,5 @@
+<img src="assets/icon/Jumpstart-512.png" width="128" align="right" alt="Jumpstart icon">
+
 # Jumpstart
 
 Jumpstart is a keyboard launcher for AROS. A hotkey opens a panel; a few typed letters find a program, a file, an open window, a calculation, a package or a clipboard entry, and Return acts on it.
